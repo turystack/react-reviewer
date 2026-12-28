@@ -1,0 +1,91 @@
+{
+	"license": "MIT",
+	"name": "@turystack/react-reviewer",
+	"description": "A review bar for the Vite and Next.js dev servers: mark any part of a screen with a comment and a screenshot, saved as JSON for an agent to resolve.",
+	"private": false,
+	"version": "1.0.0",
+	"type": "module",
+	"packageManager": "pnpm@10.12.3",
+	"sideEffects": false,
+	"bin": {
+		"react-reviewer": "./dist/cli/index.js"
+	},
+	"exports": {
+		"./next": {
+			"types": "./dist/next/index.d.ts",
+			"default": "./dist/next/index.js"
+		},
+		"./record": {
+			"types": "./dist/record.d.ts",
+			"default": "./dist/record.js"
+		},
+		"./server": {
+			"types": "./dist/server/index.d.ts",
+			"default": "./dist/server/index.js"
+		},
+		"./vite": {
+			"types": "./dist/vite/index.d.ts",
+			"default": "./dist/vite/index.js"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "pnpm clean && tsc -p tsconfig.build.json && vite build",
+		"clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"lint": "biome lint ./src",
+		"format": "biome format --write ./src",
+		"check": "biome check ./src",
+		"check:fix": "biome check --write ./src",
+		"prepack": "pnpm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/react-reviewer.git"
+	},
+	"dependencies": {
+		"zod": "^4.4.3"
+	},
+	"peerDependencies": {
+		"vite": ">=8"
+	},
+	"peerDependenciesMeta": {
+		"vite": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.4",
+		"@types/node": "^24.0.0",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"@vitest/coverage-v8": "^4.1.10",
+		"@zumer/snapdom": "3.10.0",
+		"jsdom": "^29.1.1",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"typescript": "^7.0.2",
+		"vite": "^8.1.5",
+		"vitest": "^4.1.10"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "always",
+			"area": "Web",
+			"purpose": "The bar a person uses to mark a screen and answer its test cases",
+			"useWhen": "Every web app, in development",
+			"instead": "Production: the bar never enters the build",
+			"requires": "Vite 8 or later, or Next.js 16 or later"
+		}
+	}
+}
