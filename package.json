@@ -3,7 +3,7 @@
 	"name": "@turystack/react-reviewer",
 	"description": "A review bar for the Vite and Next.js dev servers: mark any part of a screen with a comment and a screenshot, saved as JSON for an agent to resolve.",
 	"private": false,
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.3",
 	"sideEffects": false,
