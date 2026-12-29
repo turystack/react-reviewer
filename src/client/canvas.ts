@@ -4,11 +4,11 @@ import type { Rect } from '../schema.js'
 
 /** What a crop shows around the mark, on each side. */
 export const CROP_MARGIN = 24
-const MARK_COLOR = '#c2410c'
+const MARK_COLOR = '#1c8235'
 const MARK_CHANNELS = [
-	0xc2,
-	0x41,
-	0x0c,
+	0x1c,
+	0x82,
+	0x35,
 ]
 
 /** The outline drawn on a screenshot, also where it blends with the page. */

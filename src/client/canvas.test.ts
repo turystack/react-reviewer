@@ -89,10 +89,10 @@ const rect = (x: number, y: number, width: number, height: number) => ({
 })
 
 it('knows the color of the outline, also where it blends with the page', () => {
-	expect(isOutline(0xc2, 0x41, 0x0c)).toBe(true)
-	expect(isOutline(0xd0, 0x60, 0x30)).toBe(true)
+	expect(isOutline(0x1c, 0x82, 0x35)).toBe(true)
+	expect(isOutline(0x38, 0x96, 0x50)).toBe(true)
 	expect(isOutline(0xff, 0xff, 0xff)).toBe(false)
-	expect(isOutline(0xc2, 0x41, 0xff)).toBe(false)
+	expect(isOutline(0x1c, 0x82, 0xff)).toBe(false)
 })
 
 it('says when the browser does not let it draw', () => {
